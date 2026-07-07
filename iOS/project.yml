@@ -1,0 +1,75 @@
+name: Chiro Visit Log
+options:
+  bundleIdPrefix: com.shimondeitel.chirolog
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: "W7Q885Q59C"
+    CODE_SIGN_STYLE: Automatic
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: "YES"
+targets:
+  Chiro Visit Log:
+    type: application
+    platform: iOS
+    sources:
+      - path: Chiro Visit Log
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.shimondeitel.chirolog
+        TARGETED_DEVICE_FAMILY: "1"
+        INFOPLIST_FILE: Chiro Visit Log/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ENABLE_PREVIEWS: "YES"
+        GENERATE_INFOPLIST_FILE: "NO"
+  Chiro Visit LogTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Chiro Visit LogTests
+      - path: Chiro Visit Log.storekit
+    dependencies:
+      - target: Chiro Visit Log
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.shimondeitel.chirolog.tests
+        GENERATE_INFOPLIST_FILE: "YES"
+        TARGETED_DEVICE_FAMILY: "1"
+  Chiro Visit LogUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: Chiro Visit LogUITests
+    dependencies:
+      - target: Chiro Visit Log
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.shimondeitel.chirolog.uitests
+        GENERATE_INFOPLIST_FILE: "YES"
+        TARGETED_DEVICE_FAMILY: "1"
+schemes:
+  Chiro Visit Log:
+    build:
+      targets:
+        Chiro Visit Log: all
+        Chiro Visit LogTests: [test]
+        Chiro Visit LogUITests: [test]
+    run:
+      config: Debug
+      storeKitConfiguration: Chiro Visit Log.storekit
+    test:
+      config: Debug
+      storeKitConfiguration: Chiro Visit Log.storekit
+      targets:
+        - Chiro Visit LogTests
+        - Chiro Visit LogUITests
+    archive:
+      config: Release
